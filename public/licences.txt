@@ -1,0 +1,12 @@
+DISPAR: third-party licences
+
+Depth Anything V2 Small (depth network weights, ONNX conversion)   Apache License 2.0   https://github.com/DepthAnything/Depth-Anything-V2
+ONNX Runtime Web                                                    MIT, (c) Microsoft Corporation
+Mediabunny                                                          MPL 2.0   https://github.com/Vanilagy/mediabunny
+gifenc                                                              MIT, (c) Matt DesLauriers
+Tomorrow (typeface)                                                 SIL Open Font License 1.1, (c) The Tomorrow Project Authors
+
+Apache License 2.0:  https://www.apache.org/licenses/LICENSE-2.0
+MPL 2.0:             https://www.mozilla.org/en-US/MPL/2.0/
+OFL 1.1:             https://openfontlicense.org
+MIT: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the above copyright notice and this permission notice being included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

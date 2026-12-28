@@ -1,0 +1,41 @@
+// The 3D breakdown. Every surface is built from the numbers the app itself produced for this photo.
+import * as T from 'three'
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
+export const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
+const lerp = (a, b, t) => a + (b - a) * t
+export const PING = [0, 1, 2, 3, 2, 1]
+export async function breakdown(base, name, W, H) {
+  const bin = async f => (await fetch(`${base}/${name}/${f}`)).arrayBuffer(), M = await (await fetch(`${base}/${name}/meta.json`)).json(), { w, h, pw, ph, pad, rw, rh } = M
+  const front = new Float32Array(await bin('front.f32')), raw = new Float32Array(await bin('raw.f32')), fill = new Uint8Array(await bin('fill.rgba')), img = await new T.TextureLoader().loadAsync(`${base}/${name}.jpg`); img.colorSpace = T.SRGBColorSpace; img.anisotropy = 16
+  const tex = (d, x, y) => { const t = new T.DataTexture(d, x, y, T.RedFormat, T.FloatType); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true; return t }
+  const crop = new Uint8Array(w * h * 4); let painted = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const s = ((y + pad) * pw + x + pad) * 4, d = (y * w + x) * 4; for (let k = 0; k < 4; k++) crop[d + k] = fill[s + k]; if (fill[s + 3] > 127) painted++ }
+  const F = new T.DataTexture(crop, w, h, T.RGBAFormat); F.minFilter = F.magFilter = T.LinearFilter; F.colorSpace = T.SRGBColorSpace; F.needsUpdate = true
+  const U = { uPhoto: { value: img }, uD: { value: tex(front, w, h) }, uR: { value: tex(raw, rw, rh) }, uF: { value: F }, uRise: { value: 0 }, uSnap: { value: 0 }, uTone: { value: 0 }, uDim: { value: 1 }, uCut: { value: 0 }, uPaint: { value: 0 }, uShow: { value: 0 }, uT: { value: 0 } }
+  const common = `uniform sampler2D uD,uR;uniform float uRise,uSnap;float dep(vec2 k){float e=smoothstep(-.012,.012,uSnap*1.03-k.x);return mix(texture2D(uR,k).r,texture2D(uD,k).r,e);}`
+  const ramp = `vec3 ramp(float t){vec3 r=vec3(.62,.010,.004),m=vec3(1.,.13,.05),b=vec3(.92,.80,.64);return t<.5?mix(r,m,t*2.):mix(m,b,t*2.-1.);}`
+  const sheet = (part, z) => { const g = new T.PlaneGeometry(3, 4, 383, 511), m = new T.ShaderMaterial({ uniforms: { ...U, uPart: { value: part } }, transparent: true, side: T.DoubleSide, vertexShader: `${common}uniform float uPart;varying vec2 vK;varying float vD;void main(){vK=vec2(uv.x,1.-uv.y);vD=dep(vK);if(uPart>1.5)vD=min(vD,.42)-.02;vec3 p=position;p.z+=vD*uRise;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    fragmentShader: `${common}${ramp}varying vec2 vK;varying float vD;uniform sampler2D uPhoto,uF;uniform float uTone,uDim,uCut,uPaint,uPart,uT;void main(){float d=dep(vK);vec3 c=texture2D(uPhoto,vec2(vK.x,1.-vK.y)).rgb;float near=step(.42,texture2D(uD,vK).r);
+      vec2 e=vec2(1.5/${w}.,0.);float sl=abs(dep(vK+e)-dep(vK-e))+abs(dep(vK+e.yx)-dep(vK-e.yx));
+      float ln=smoothstep(.10,.0,abs(fract(vK.y*110.)-.5)/max(.6,fwidth(vK.y*110.)*4.)-.12);vec3 tn=ramp(d)*(.10+1.25*ln);c=mix(c*uDim,tn,uTone);c+=vec3(.7,.9,1.)*2.2*exp(-abs(uSnap*1.03-vK.x)*210.)*step(.001,uSnap)*step(uSnap,.999)*uTone;
+      if(uPart<1.5&&uCut>0.&&(near<.5||sl>.07))discard;
+      if(uPart>1.5){ if(near>.5){ vec4 f=texture2D(uF,vK);float r=distance((vK-vec2(.5,.45))*vec2(.75,1.),vec2(0.)),on=smoothstep(r-.02,r+.02,uPaint*.85)*step(.5,f.a);vec2 q=fract(vK*vec2(48.,64.));float gr=step(.94,max(q.x,q.y));vec3 hole=vec3(.006,.012,.022)+gr*vec3(.02,.06,.13);c=mix(hole,f.rgb*uDim,on);c+=vec3(.25,.6,1.)*1.7*exp(-abs(r-uPaint*.85)*70.)*step(.5,f.a)*step(.001,uPaint)*step(uPaint,.999);} else c*=mix(1.,.62,uCut*(1.-uPaint)); }
+      gl_FragColor=vec4(c,1.);}` }); const o = new T.Mesh(g, m); o.position.z = z; return o }
+  const sc = new T.Scene(), A = sheet(1, 0), B = sheet(2, 0); sc.add(B, A); const hair = (pts, c, o = 1) => { const l = new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: c, transparent: true, opacity: o })); sc.add(l); return l }, v = (x, y, z) => new T.Vector3(x, y, z)
+  const rect = (z, k = 1.03) => { const x = 1.5 * k, y = 2 * k; return [v(-x, -y, z), v(x, -y, z), v(x, -y, z), v(x, y, z), v(x, y, z), v(-x, y, z), v(-x, y, z), v(-x, -y, z)] }
+  const fa = hair(rect(0), 0x9fc8ff, .8), fb = hair(rect(0), 0x9fc8ff, .8), ed = hair([v(-1.545, -2.06, 0), v(-1.545, -2.06, 1), v(1.545, -2.06, 0), v(1.545, -2.06, 1), v(-1.545, 2.06, 0), v(-1.545, 2.06, 1), v(1.545, 2.06, 0), v(1.545, 2.06, 1)], 0x1b5dff, .9)
+  const gp = []; for (let i = -24; i <= 24; i++) gp.push(v(i, -2.7, -16), v(i, -2.7, 16), v(-24, -2.7, i * .66), v(24, -2.7, i * .66)); const floor = hair(gp, 0x2a5f9a, .2)
+  const lens = [0, 1, 2, 3].map(i => { const x = (i - 1.5) * .62, z = 6.1, g = new T.Group(), P = v(.2, .3, .7), col = new T.LineBasicMaterial({ color: 0x2f6fff, transparent: true, opacity: 0 }), k = [v(-1.5, -2, 0), v(1.5, -2, 0), v(1.5, 2, 0), v(-1.5, 2, 0)], q = []; k.forEach((c, j) => { q.push(v(x, 0, z), c); q.push(v(x, 0, z).lerp(c, .11), v(x, 0, z).lerp(k[(j + 1) % 4], .11)) }); g.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(q), col)); const cm = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }), ring = new T.Mesh(new T.TorusGeometry(.2, .010, 12, 72), cm); ring.position.set(x, 0, z); g.add(ring); const core = new T.Mesh(new T.CircleGeometry(.13, 48), cm.clone()); core.position.set(x, 0, z); core.material.side = T.DoubleSide; g.add(core); void P; sc.add(g); return { col, cm, core: core.material } })
+  const R = new T.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); R.setSize(W, H, false); R.setClearColor(0x000000); R.toneMapping = T.NoToneMapping
+  const cam = new T.PerspectiveCamera(30, W / H, .1, 100), rt = new T.WebGLRenderTarget(W, H, { samples: 4, type: T.HalfFloatType }), C = new EffectComposer(R, rt); C.addPass(new RenderPass(sc, cam)); C.addPass(new UnrealBloomPass(new T.Vector2(W, H), .34, .55, .72)); C.addPass(new OutputPass())
+  const keys = [[0, 0, .02, 9.2, 0], [48, .16, .05, 9.6, .1], [120, .74, .20, 9.4, .4], [192, .92, .16, 9.8, .4], [264, 1.08, .13, 12.2, .3], [336, .80, .12, 11.8, .2], [388, -.66, .22, 12.6, 1.9], [432, -.34, .12, 11.4, 1.7]]
+  const at = f => { let i = 0; while (i < keys.length - 2 && f >= keys[i + 1][0]) i++; const a = keys[Math.max(0, i - 1)], b = keys[i], c = keys[i + 1], d = keys[Math.min(keys.length - 1, i + 2)], t = Math.min(1, Math.max(0, (f - b[0]) / (c[0] - b[0]))); return [1, 2, 3, 4].map(k => { const m0 = (c[k] - a[k]) / Math.max(1, c[0] - a[0]) * (c[0] - b[0]), m1 = (d[k] - b[k]) / Math.max(1, d[0] - b[0]) * (c[0] - b[0]), t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * b[k] + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * c[k] + (t3 - t2) * m1 }) }
+  return { canvas: R.domElement, painted, samples: w * h, draw(f) {
+    const u = k => U[k], rise = sm(52, 112, f) * 1.5, sep = sm(196, 246, f) * (1 - sm(338, 376, f)), cut = f >= 192 ? 1 : 0; u('uT').value = f; u('uRise').value = rise; u('uSnap').value = f < 130 ? 0 : sm(130, 182, f); u('uTone').value = sm(54, 92, f) * (1 - sm(194, 214, f)); u('uDim').value = .95; u('uCut').value = cut; u('uPaint').value = sm(272, 326, f)
+    A.position.z = fa.position.z = sep * 1.5; B.position.z = fb.position.z = -sep * 2.1; B.visible = cut > 0; fb.visible = sep > .01; const sp = A.position.z - B.position.z; ed.position.z = B.position.z; ed.scale.z = Math.max(.001, sp); ed.visible = sp > .02; fa.material.opacity = .25 + .6 * sm(40, 80, f)
+    const L = sm(352, 384, f), on = PING[Math.floor(f / 2) % 6]; lens.forEach((l, i) => { const a = L * (i === on ? 1 : .22); l.col.opacity = a * .8; l.col.color.set(i === on ? 0xbfe0ff : 0x2f6fff); l.cm.opacity = L * (i === on ? 1 : .5); l.core.opacity = i === on ? L : L * .05 })
+    const [ya, pi, di, tz] = at(f), t = v(0, 0, tz), k = di * Math.cos(pi); cam.position.set(Math.sin(ya) * k + t.x, Math.sin(pi) * di, Math.cos(ya) * k + tz); cam.lookAt(t); cam.setViewOffset(W, H, -W * .07 * sm(20, 70, f) * (1 - .0), 0, W, H); C.render()
+  } }
+}

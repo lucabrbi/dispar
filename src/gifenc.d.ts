@@ -1,0 +1,1 @@
+declare module 'gifenc' { export function GIFEncoder(o?: any): any; export function quantize(d: any, n: number, o?: any): number[][]; export function applyPalette(d: any, p: number[][], f?: string): Uint8Array }

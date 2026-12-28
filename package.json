@@ -1,0 +1,28 @@
+{
+  "name": "dispar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 3D wigglegram camera that runs in a phone browser",
+  "author": "Luca Barbieri",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "serve": "node test/serve.mjs dist 4180"
+  },
+  "dependencies": {
+    "@fontsource/tomorrow": "^6.0.1",
+    "gifenc": "^1.0.3",
+    "mediabunny": "^1.66.8",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@webgpu/types": "^0.1.74",
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

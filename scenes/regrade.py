@@ -1,0 +1,3 @@
+# re-run only the grade: regrade.py -- <tag> key=value...
+import sys,os; sys.path.insert(0,os.path.dirname(__file__)); import grade
+a=sys.argv[sys.argv.index('--')+1:]; o=os.path.join(os.path.dirname(os.path.abspath(__file__)),'out',a[0]); grade.run(o+'.exr',o,**eval('dict(%s)'%' '.join(a[1:])))

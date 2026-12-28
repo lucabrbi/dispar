@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.netlify/
+.vite*/
+scenes/out/
+scenes/__pycache__/
+.DS_Store

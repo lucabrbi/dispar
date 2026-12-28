@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><title>DISPAR — 3D wigglegram camera</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="description" content="Turn your phone into a 3D wigglegram camera. One photo, four lenses. Photos never leave your phone.">
+<meta name="theme-color" content="#050506"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DISPAR">
+<link rel="manifest" href="/site.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/t300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-mode="cam">
+<div id="app">
+  <header>
+    <svg class="mark" viewBox="0 0 74 12" role="img" aria-label="DISPAR"><path d="M1 1H7L9 3V9L7 11H1ZM14 1V11M27 1H21L19 3V5L20 6H26L27 7V9L25 11H19M32 11V1H38L40 3V5L38 7H32M45 11V3L47 1H51L53 3V11M45 7H53M58 11V1H64L66 3V5L64 7H58M63 7L66 11"/></svg>
+    <button id="back">Retake</button>
+    <button id="flash" aria-pressed="false">Flash off</button>
+    <button id="save">Save</button>
+  </header>
+  <main id="stage"><div id="vf">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="gl"></canvas><canvas id="dev"></canvas>
+    <svg id="guides" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0V400M200 0V400M0 133.300H300M0 266.700H300" vector-effect="non-scaling-stroke"/></svg>
+    <div id="still" aria-hidden="true"></div>
+    <div id="blocked"><strong>Live view is off</strong><p id="why"></p><button id="retry">Try again</button></div>
+    <p id="status" role="status"></p>
+  </div></main>
+  <section id="panel">
+    <div id="motions" role="radiogroup" aria-label="Motion"></div>
+    <div id="dial"></div>
+    <div id="params" role="radiogroup" aria-label="Setting"></div>
+  </section>
+  <footer>
+    <button id="open">Open</button>
+    <button id="shutter" aria-label="Take photo"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="46.500"/><g><path d="M12 36A38 38 0 0 1 27 16V80A38 38 0 0 1 12 60Z"/><path d="M30 14.500A38 38 0 0 1 46.500 10V86A38 38 0 0 1 30 81.500Z"/><path d="M49.500 10A38 38 0 0 1 66 14.500V81.500A38 38 0 0 1 49.500 86Z"/><path d="M69 16A38 38 0 0 1 84 36V60A38 38 0 0 1 69 80Z"/></g></svg></button>
+    <button id="flip">Flip</button>
+  </footer>
+</div>
+<dialog id="sheet"><div class="in" tabindex="-1" autofocus>
+  <div id="job"></div>
+  <div id="fmts" role="radiogroup" aria-label="Format"></div>
+  <button id="close">Done</button>
+  <p>Made on this device. Photos never leave your phone. <a href="/licences.txt" target="_blank" rel="noopener">Licences</a></p>
+</div></dialog>
+<div id="toast" role="alert"></div>
+<input id="pick" type="file" accept="image/*" hidden><input id="snap" type="file" accept="image/*" capture="environment" hidden>
+<script type="module" src="/src/main.ts"></script>
+</body></html>
