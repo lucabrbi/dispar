@@ -4,9 +4,11 @@
 
 <p align="center"><b>A four-lens 3D camera with one lens.</b><br>It runs in your phone's browser. There is nothing to buy and nothing to install.</p>
 
-<p align="center"><a href="https://dispar-camera.netlify.app"><b>Open the camera</b></a> &nbsp;·&nbsp; <a href="https://github.com/user-attachments/assets/fca9210d-5f24-43d2-a601-a3ba887f0882"><b>Watch the breakdown</b></a> &nbsp;·&nbsp; <a href="docs/HOW-IT-WORKS.md"><b>How it works, in full</b></a></p>
+<p align="center"><a href="https://dispar-camera.netlify.app"><b>Open the camera</b></a> &nbsp;·&nbsp; <a href="#watch-it"><b>Watch the breakdown</b></a> &nbsp;·&nbsp; <a href="docs/HOW-IT-WORKS.md"><b>How it works, in full</b></a></p>
 
 ![A person in red stands before a phone the size of a building](media/monolith.jpg)
+
+## Watch it
 
 https://github.com/user-attachments/assets/fca9210d-5f24-43d2-a601-a3ba887f0882
 

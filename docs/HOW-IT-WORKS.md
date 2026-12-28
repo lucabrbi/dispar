@@ -2,7 +2,7 @@
 
 One photo goes in. Within a few seconds there is a small scene that can be filmed from any nearby lens position. This page follows a photo through every stage, with the numbers the code uses.
 
-[![Six stages of one photo](../media/steps.jpg)](https://github.com/user-attachments/assets/fca9210d-5f24-43d2-a601-a3ba887f0882)
+[![Six stages of one photo](../media/steps.jpg)](../README.md#watch-it)
 
 <sub>Click to watch these six stages move.</sub>
 
