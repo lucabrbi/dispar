@@ -1,4 +1,4 @@
-<p align="center"><img src="media/loop.gif" width="100%" alt="Three scenes, each made from one photo, moving between four lens positions"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/lucabrbi/dispar@8b4780de906d66d97dd2bafc05201f04f2922f49/media/loop.gif" width="100%" alt="Three scenes, each made from one photo, moving between four lens positions"></p>
 
 <h1 align="center">DISPAR</h1>
 
@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://dispar-camera.netlify.app"><b>Open the camera</b></a> &nbsp;·&nbsp; <a href="#watch-it"><b>Watch the film</b></a> &nbsp;·&nbsp; <a href="docs/HOW-IT-WORKS.md"><b>How it works, in full</b></a></p>
 
-![A person in red stands before a phone the size of a building](media/monolith.jpg)
+![A person in red stands before a phone the size of a building](https://cdn.jsdelivr.net/gh/lucabrbi/dispar@8b4780de906d66d97dd2bafc05201f04f2922f49/media/monolith.jpg)
 
 ## Watch it
 
@@ -35,9 +35,9 @@ The shutter is four slats, one for each lens the phone doesn't have.
 
 | | |
 | --- | --- |
-| ![The shutter, close up](media/shutter.jpg) | ![The depth dial, close up](media/dial.jpg) |
+| ![The shutter, close up](https://cdn.jsdelivr.net/gh/lucabrbi/dispar@8b4780de906d66d97dd2bafc05201f04f2922f49/media/shutter.jpg) | ![The depth dial, close up](https://cdn.jsdelivr.net/gh/lucabrbi/dispar@8b4780de906d66d97dd2bafc05201f04f2922f49/media/dial.jpg) |
 
-![Five phones in a concrete hall: shoot, develop, wiggle, vertigo, save](media/colonnade.jpg)
+![Five phones in a concrete hall: shoot, develop, wiggle, vertigo, save](https://cdn.jsdelivr.net/gh/lucabrbi/dispar@8b4780de906d66d97dd2bafc05201f04f2922f49/media/colonnade.jpg)
 
 ## How it works
 
@@ -45,7 +45,7 @@ A flat photo holds one view. To invent the other three, the phone has to work ou
 
 https://github.com/user-attachments/assets/fca9210d-5f24-43d2-a601-a3ba887f0882
 
-![One photo pulled apart into its layers](media/layers.jpg)
+![One photo pulled apart into its layers](https://cdn.jsdelivr.net/gh/lucabrbi/dispar@8b4780de906d66d97dd2bafc05201f04f2922f49/media/layers.jpg)
 
 <sub>One shot, pulled apart using the app's own data. Right to left: the photo, the near layer, the measured depth, and the background with its hidden parts painted in.</sub>
 
@@ -65,7 +65,7 @@ flowchart LR
 4. **Paint.** That hidden strip is rebuilt by a multi-scale patch search. It may only copy from things at or behind the depth it is filling, so a face never smears into a wall.
 5. **Render.** Both layers are drawn live from any lens position, with depth of field worked out per pixel.
 
-![Four lens positions firing in turn around a still point](media/lenses.svg)
+![Four lens positions firing in turn around a still point](https://cdn.jsdelivr.net/gh/lucabrbi/dispar@8b4780de906d66d97dd2bafc05201f04f2922f49/media/lenses.svg)
 
 All the movement comes from one line. A point with disparity *d*, seen by a lens at position *x*, moves by
 
@@ -91,11 +91,11 @@ The [full technical write-up](docs/HOW-IT-WORKS.md) has the projection, the edge
 - **Camera controls:** flip and flash. If the browser can't reach the phone's torch, the flash is simulated from the measured depth, so near things light up more than far things.
 - **Always a way in:** if live view is blocked, the shutter opens the phone's own camera instead.
 
-![Porcelain and chrome hands reaching for a phone](media/chorus.jpg)
+![Porcelain and chrome hands reaching for a phone](https://cdn.jsdelivr.net/gh/lucabrbi/dispar@8b4780de906d66d97dd2bafc05201f04f2922f49/media/chorus.jpg)
 
 ## Eight test scenes
 
-![All eight scenes in the app](media/scenes.jpg)
+![All eight scenes in the app](https://cdn.jsdelivr.net/gh/lucabrbi/dispar@8b4780de906d66d97dd2bafc05201f04f2922f49/media/scenes.jpg)
 
 I didn't want to put anyone's face in a repo, so the pictures here are 3D scenes built in Blender. DISPAR was given each one as a flat image through its camera input, and told nothing about the real geometry. Every wiggle, depth map and phone screen shown is its genuine output. The phone itself and the rooms around it are renders.
 
