@@ -4,15 +4,15 @@
 
 <p align="center"><b>A four-lens 3D camera with one lens.</b><br>It runs in your phone's browser. There is nothing to buy and nothing to install.</p>
 
-<p align="center"><a href="https://dispar-camera.netlify.app"><b>Open the camera</b></a> &nbsp;·&nbsp; <a href="#watch-it"><b>Watch the breakdown</b></a> &nbsp;·&nbsp; <a href="docs/HOW-IT-WORKS.md"><b>How it works, in full</b></a></p>
+<p align="center"><a href="https://dispar-camera.netlify.app"><b>Open the camera</b></a> &nbsp;·&nbsp; <a href="#watch-it"><b>Watch the film</b></a> &nbsp;·&nbsp; <a href="docs/HOW-IT-WORKS.md"><b>How it works, in full</b></a></p>
 
 ![A person in red stands before a phone the size of a building](media/monolith.jpg)
 
 ## Watch it
 
-https://github.com/user-attachments/assets/fca9210d-5f24-43d2-a601-a3ba887f0882
+https://github.com/user-attachments/assets/0697d2fd-d1ae-4b90-97c9-e8ebbfbdae02
 
-<p align="center"><sub>18 seconds, with sound: one photo taken apart and rebuilt for four lenses.</sub></p>
+<p align="center"><sub>46 seconds, with sound. <a href="https://github.com/lucabrbi/dispar/raw/main/media/dispar.mp4">Download it in 1080p</a> (33 MB).</sub></p>
 
 ## Why I made it
 
@@ -41,7 +41,9 @@ The shutter is four slats, one for each lens the phone doesn't have.
 
 ## How it works
 
-A flat photo holds one view. To invent the other three, the phone has to work out how far away everything is, then rebuild what each object was hiding.
+A flat photo holds one view. To invent the other three, the phone has to work out how far away everything is, then rebuild what each object was hiding. This is that process on one photo, in 18 seconds:
+
+https://github.com/user-attachments/assets/fca9210d-5f24-43d2-a601-a3ba887f0882
 
 ![One photo pulled apart into its layers](media/layers.jpg)
 
